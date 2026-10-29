@@ -1,7 +1,7 @@
 import {orders} from '../data/orders.js'; //Bestellungen holen
 import { getProduct, loadProductsFetch } from '../data/products.js'; //Produkte holen
 import {formatCurrency} from './utils/money.js'; //Preis-Formatierung holen
-import {cart, addToCart} from '../data/cart.js'; // Warenkorb-Funktionen holen
+import {cart, addToCart, updateDeliveryOption} from '../data/cart.js'; // Warenkorb-Funktionen holen
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';//Datums-Bibliothek
 
 async function loadPage(){ // Seite aufbauen
@@ -44,6 +44,15 @@ const orderTimeString = dayjs(order.orderTime).format('MMMM D'); // Bestellung a
 
 document.querySelector('.js-orders-grid').innerHTML = ordersHTML; // Alles auf Seite setzen
 
+document.querySelectorAll('.js-buy-again') // Alle "Buy it again"-Buttons
+  .forEach((button) => { // Für jeden Button
+    button.addEventListener('click', () => { // Bei Klick
+      addToCart(button.dataset.productId); // Produkte im Warenkorb
+      updateCartQuantity(); // Zahl oben aktualisieren
+    });
+  });
+
+  updateCartQuantity(); // Zahl beim Laden anzeigen
 }
 
 function productListHTML(order) { // HTML für  Produkte einer Bestellung
@@ -87,7 +96,18 @@ dayjs(productDetails.estimatedDeliveryTime).format('MMMM D'); // Lieferdatum als
   });
 
 
+
   return productsListHTML; // Fertiges HTML zurück
+}
+function updateCartQuantity(){ // Zahl am Warenkorb-Symbol
+  let cartQuantity = 0; // Startwert
+
+  cart.forEach((cartItem) => { // Alle Einträge durchgehen
+    cartQuantity += cartItem.quantity; // Anzahl aufaddieren 
+});
+
+document.querySelector('.js-cart-quantity').innerHTML = cartQuantity; //Zahl anzeigen
+
 }
 
 loadPage(); //Seite starten
