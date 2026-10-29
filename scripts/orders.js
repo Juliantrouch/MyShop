@@ -27,18 +27,23 @@ const orderTimeString = dayjs(order.orderTime).format('MMMM D'); // Bestellung a
       </div>
       
       <div class="order-header-right-section">
-        <div class=order-header-label">Order ID:</div>
+        <div class="order-header-label">Order ID:</div>
         <div>${order.id}</div>
       </div>
      </div>
      
      <div class="order-details-grid">
+      ${productListHTML(order)}
      </div>
     </div>
     `;
 });
+  if (orders.length === 0) { // Noch nichts bestellt?
+    ordersHTML = '<div>Du hast noch nichts bestellt.</div>'; //Hinweis anzeigen
+  }
 
 document.querySelector('.js-orders-grid').innerHTML = ordersHTML; // Alles auf Seite setzen
+
 }
 
 function productListHTML(order) { // HTML für  Produkte einer Bestellung
@@ -51,7 +56,7 @@ dayjs(productDetails.estimatedDeliveryTime).format('MMMM D'); // Lieferdatum als
 
     productsListHTML += `
       <div class="product-image-container">
-        <img src=${product.image}">
+        <img src="${product.image}">
       </div>
       
       <div class="product-details">
