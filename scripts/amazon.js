@@ -4,7 +4,10 @@ import {formatCurrency} from './utils/money.js'; // Preis-Formatierung holen
 
 loadProducts(renderProductsGrid); // Erst laden, dann Seite bauen
 
-
+document.querySelector('.js-prime-filter') // Filter-Auswahl
+  .addEventListener('change', () => { // Wenn andere Option gewählt
+    renderProductsGrid(); // Seite neu bauen
+  });
 function renderProductsGrid(){ // Produktseite bauen
 
   let productsHTML = ''; // Hier sammeln wir HTML
