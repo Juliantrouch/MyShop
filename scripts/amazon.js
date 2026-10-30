@@ -9,10 +9,19 @@ document.querySelector('.js-prime-filter') // Filter-Auswahl
     renderProductsGrid(); // Seite neu bauen
   });
 function renderProductsGrid(){ // Produktseite bauen
+  const primeFilter = document.querySelector('.js-prime-filter').value; // Gewählter Filter
+
+  let filteredProducts = products; // Erst mal alle Produkte
+
+  if (primeFilter === 'prime') { // Nur Prime gewählt?
+    filteredProducts = products.filter((product) => product.isPrime()); // Nur Prime behalten
+  } else if (primeFilter === 'kein-prime') { // Ohne Prime gewählt?
+    filteredProducts = products.filter((product) => !product.isPrime()); // Nur ohne Prime behalten
+  }
 
   let productsHTML = ''; // Hier sammeln wir HTML
 
-  products.forEach((product) => { // Für jedes Produkt
+  filteredProducts.forEach((product) => { // Für jedes gefilterte Produkt
     // HTML für eine Produktkarte anhängen
     productsHTML += `
       <div class="product-container">
