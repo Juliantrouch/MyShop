@@ -85,3 +85,14 @@ fun(); // Danach Funktion ausführen
   xhr.open('Get', 'https://supersimplebackend.dev/cart');
   xhr.send(); // Anfrage abschicken
 }
+
+export function updateCartQuantity(){ // Zahl am Warenkorb-Symbol
+  let cartQuantity = 0; // Startwert
+
+  cart.forEach((cartItem) => { // Alle Einträge durchgehen
+    cartQuantity += cartItem.quantity; // Anzahl aufaddieren 
+});
+
+document.querySelector('.js-cart-quantity').innerHTML = cartQuantity; //Zahl anzeigen
+
+}

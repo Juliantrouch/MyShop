@@ -1,7 +1,7 @@
 import {orders} from '../data/orders.js'; //Bestellungen holen
 import { getProduct, loadProductsFetch } from '../data/products.js'; //Produkte holen
 import {formatCurrency} from './utils/money.js'; //Preis-Formatierung holen
-import {cart, addToCart, updateDeliveryOption} from '../data/cart.js'; // Warenkorb-Funktionen holen
+import {cart, addToCart, updateDeliveryOption, updateCartQuantity} from '../data/cart.js'; // Warenkorb-Funktionen holen
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';//Datums-Bibliothek
 
 async function loadPage(){ // Seite aufbauen
@@ -98,16 +98,6 @@ dayjs(productDetails.estimatedDeliveryTime).format('MMMM D'); // Lieferdatum als
 
 
   return productsListHTML; // Fertiges HTML zurück
-}
-function updateCartQuantity(){ // Zahl am Warenkorb-Symbol
-  let cartQuantity = 0; // Startwert
-
-  cart.forEach((cartItem) => { // Alle Einträge durchgehen
-    cartQuantity += cartItem.quantity; // Anzahl aufaddieren 
-});
-
-document.querySelector('.js-cart-quantity').innerHTML = cartQuantity; //Zahl anzeigen
-
 }
 
 loadPage(); //Seite starten

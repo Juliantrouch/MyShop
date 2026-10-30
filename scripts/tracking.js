@@ -1,5 +1,6 @@
 import {orders} from '../data/orders.js'; // Bestellungen holen
 import {getProduct, loadProductsFetch} from '../data/products.js'; //Produkte holen
+import {updateCartQuantity} from '../data/cart.js'; // Warenkorb-Zahl holen
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; // Datums-Biblothek
 
 async function loadPage(){ //Seite aufbauen
@@ -42,6 +43,10 @@ const deliveryMessage = percentProgress >= 100 // Schon geliefert?
     </div>
     
     <div class="product-info">
+      ${product.name}
+    </div>
+    
+    <div class="product-info">
       Quantity: ${productDetails.quantity}
     </div>
     
@@ -67,4 +72,6 @@ const deliveryMessage = percentProgress >= 100 // Schon geliefert?
 document.querySelector('.js-order-tracking').innerHTML = trackingHTML; // Auf Seite setzen
 }
 
+
+updateCartQuantity();
 loadPage(); // Seite starten
