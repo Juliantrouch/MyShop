@@ -28,7 +28,43 @@ const deliveryTime = dayjs(productDetails.estimatedDeliveryTime); // Lieferzeitp
 let percentProgress = today.diff(orderTime) / deliveryTime.diff(orderTime) * 100; //Fortschritt in %
 percentProgress = Math.min(percentProgress, 100); // Höchstens 100
 
-console.log(percentProgress); // Test
+const deliveryMessage = percentProgress >= 100 // Schon geliefert?
+  ? 'Delivered on' // Ja
+  : 'Arriving on'; // Nein
+
+  const trackingHTML = `
+    <a class="back-to-orders-link link-primary" href="orders.html">
+      View all orders
+    </a>
+    
+    <div class="delivery-date">
+      ${deliveryMessage} ${deliveryTime.format('dddd, MMMM D')}
+    </div>
+    
+    <div class="product-info">
+      Quantity: ${productDetails.quantity}
+    </div>
+    
+    <img class="product-image" src="${product.image}">
+    
+    <div class="progress-labels-container">
+      <div class="progress-label ${percentProgress < 50 ? 'current-status' : ''}">
+        Preparing
+      </div>
+      <div class="progress-label ${percentProgress >= 50 && percentProgress < 100 ? 'current-status' : ''}">
+        Shipped
+      </div>
+      <div class="progress-label ${percentProgress >= 100 ? 'current-status' : ''}">
+        Delivered
+      </div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar" style="width: ${percentProgress}%;"></div>
+    </div>
+`;
+
+document.querySelector('.js-order-tracking').innerHTML = trackingHTML; // Auf Seite setzen
 }
 
 loadPage(); // Seite starten
