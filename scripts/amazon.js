@@ -46,6 +46,9 @@ function renderProductsGrid(){ // Produktseite bauen
           ${product.getPrice()}
         </div>
 
+        <!-- Prime-Schild, nur bei Prime-Produkten -->
+        ${product.isPrime() ? '<div class="prime-badge">✓ prime</div>' : ''}
+
         <div class="product-quantity-container">
           <select>
             <option selected value="1">1</option>
