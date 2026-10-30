@@ -1,5 +1,5 @@
 import {formatCurrency} from '../scripts/utils/money.js'; // Preis-Formatierung holen
-
+import { primeProductIds } from './prime.js'; // Liste der Prime-Produkte
 export function getProduct(productId) { // Produkt per ID finden
   let matchingProduct; // Gefundenes Produkt
 
@@ -37,6 +37,9 @@ class Product { // Bauplan für Produkte
 
   extraInfoHTML() { // Zusatz-HTML
     return ''; // Normales Produkt: nichts
+  }
+  isPrime() { // Hat das Produkt Prime?
+    return primeProductIds.includes(this.id); // true, wenn ID in der Liste
   }
 }
 
