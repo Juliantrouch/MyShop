@@ -4,6 +4,10 @@ import { loadProducts, loadProductsFetch } from '../data/products.js'; // Produk
 import { loadCart } from '../data/cart.js'; // Warenkorb laden
 
 async function loadPage() { // async: darf await benutzen
+   if (!localStorage.getItem('loggedInUser')) { // Nicht eingeloggt?
+    window.location.href = 'amazon.html?login=open'; // Zum Shop mit Login-Fenster
+    return; // Checkout nicht bauen
+  }
   try{ // Versuchen
     //  throw 'error1';
 

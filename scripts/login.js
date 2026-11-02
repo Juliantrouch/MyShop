@@ -2,6 +2,12 @@ import {users} from '../data/users.js'; // Konten holen
 
 updateLoginLink(); // Header beim Laden anzeigen
 
+const url = new URL(window.location.href); // Aktuelle Adresse
+
+if (url.searchParams.get('login') === 'open') { // Vom Checkout geschickt?
+  document.querySelector('.js-login-overlay').classList.add('is-visible'); // Fenster zeigen
+}
+
 document.querySelector('.js-login-link') // Login oben rechts
   .addEventListener('click', () => { // Bei Klick
     document.querySelector('.js-login-overlay').classList.add('is-visible'); // Fenster zeigen
@@ -33,7 +39,7 @@ document.querySelector('.js-login-button') // Einloggen-Button
           .innerHTML = 'Name oder Passwort falsch.'; // Fehlermeldung
       }
   });
-  
+
    document.querySelector('.js-logout-button') // Ausloggen-Button
      .addEventListener('click', () => { // Bei Klick
        localStorage.removeItem('loggedInUser'); // Niemand mehr eingeloggt
