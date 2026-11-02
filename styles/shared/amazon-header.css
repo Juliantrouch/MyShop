@@ -97,14 +97,25 @@
 }
 
 .amazon-header-right-section {
-  width: 180px;
+  width: 260px;
   flex-shrink: 0;
   display: flex;
   justify-content: end;
 }
 
+.login-link {
+  /* Login oben rechts*/
+  color: white  ;
+  font-weight: 700;
+  margin-right: 15px;
+  align-self: center;
+  cursor: pointer;
+}
+
 .orders-link {
   color: white;
+  align-self: center; /* Senkrecht in die Mitte */
+  margin-right: 10px; /* Abstand zu Login */
 }
 
 .returns-text {

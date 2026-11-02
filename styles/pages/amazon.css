@@ -15,6 +15,11 @@
   margin-right: 10px;
 }
 
+.filter-label-spaced {
+  /* Abstand zur ersten Auswahl */
+  margin-left: 30px;
+}
+
 .filter-select {
   padding: 6px 10px;
   border-radius: 8px;
@@ -185,7 +190,7 @@
   z-index:200;
 }
 
-.login-overlay .is-visible {
+.login-overlay.is-visible {
   /* Sichtbar, Kasten in der Mitte */
   display: flex;
   justify-content: center;
