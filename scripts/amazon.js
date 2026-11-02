@@ -19,15 +19,22 @@ document.querySelector('.js-search-bar') // Suchfeld
     if (event.key === 'Enter') { // War es Enter?
       searchProducts(); // Suche starten
     }
-  document.querySelector('.js-sort-select') // Sortier-Auswahl
-    .addEventListener('change', () => { // Wenn andere Option gewählt
-      renderProductsGrid(); // Seite neu bauen
-    })
+  });
+
+document.querySelector('.js-sort-select') // Sortier-Auswahl
+  .addEventListener('change', () => { // Wenn andere Option gewählt
+    renderProductsGrid(); // Seite neu bauen
   });
 
 function searchProducts() { // Zur Suche wechseln
   const search = document.querySelector('.js-search-bar').value; // Eingetippter Text
   window.location.href = `amazon.html?search=${search}`; // Startseite mit Suchbegriff öffnen
+}
+
+function sortiereNachPreis(arr, aufsteigend = true) { // Nach Preis sortieren
+  return [...arr].sort((a, b) => { // Kopie sortieren
+    return aufsteigend ? a.priceCents - b.priceCents : b.priceCents - a.priceCents; // Richtung wählen
+  });
 }
 
 function renderProductsGrid(){ // Produktseite bauen
@@ -40,13 +47,15 @@ function renderProductsGrid(){ // Produktseite bauen
   } else if (primeFilter === 'kein-prime') { // Ohne Prime gewählt?
     filteredProducts = products.filter((product) => !product.isPrime()); // Nur ohne Prime behalten
   }
-const sortOrder = document.querySelector('.js-sort-select').value; // Gewählte Sortierung
 
-if (sortOrder === 'preis-auf') { // Günstigste zuerst?
-  filteredProducts = filteredProducts.slice().sort((a, b) => a.priceCents - b.priceCents); // Kopie aufsteigend sortieren
+  const sortOrder = document.querySelector('.js-sort-select').value; // Gewählte Sortierung
+
+  if (sortOrder === 'preis-auf') { // Günstigste zuerst?
+    filteredProducts = sortiereNachPreis(filteredProducts, true); // Aufsteigend
   } else if (sortOrder === 'preis-ab') { // Teuerste zuerst?
-    filteredProducts = filteredProducts.slice().sort((a, b) => b.priceCents - a.priceCents); // Kopie absteigend sortieren
+    filteredProducts = sortiereNachPreis(filteredProducts, false); // Absteigend
   }
+
   const url = new URL(window.location.href); // Aktuelle Adresse
   const search = url.searchParams.get('search'); // Suchbegriff oder null
 
