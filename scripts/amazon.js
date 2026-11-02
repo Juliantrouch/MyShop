@@ -8,6 +8,24 @@ document.querySelector('.js-prime-filter') // Filter-Auswahl
   .addEventListener('change', () => { // Wenn andere Option gewählt
     renderProductsGrid(); // Seite neu bauen
   });
+
+document.querySelector('.js-search-button') // Lupen-Button
+  .addEventListener('click', () => { // Bei Klick
+    searchProducts(); // Suche starten
+  });
+
+document.querySelector('.js-search-bar') // Suchfeld
+  .addEventListener('keydown', (event) => { // Bei jedem Tastendruck
+    if (event.key === 'Enter') { // War es Enter?
+      searchProducts(); // Suche starten
+    }
+  });
+
+function searchProducts() { // Zur Suche wechseln
+  const search = document.querySelector('.js-search-bar').value; // Eingetippter Text
+  window.location.href = `amazon.html?search=${search}`; // Startseite mit Suchbegriff öffnen
+}
+
 function renderProductsGrid(){ // Produktseite bauen
   const primeFilter = document.querySelector('.js-prime-filter').value; // Gewählter Filter
 
@@ -17,6 +35,26 @@ function renderProductsGrid(){ // Produktseite bauen
     filteredProducts = products.filter((product) => product.isPrime()); // Nur Prime behalten
   } else if (primeFilter === 'kein-prime') { // Ohne Prime gewählt?
     filteredProducts = products.filter((product) => !product.isPrime()); // Nur ohne Prime behalten
+  }
+
+  const url = new URL(window.location.href); // Aktuelle Adresse
+  const search = url.searchParams.get('search'); // Suchbegriff oder null
+
+  if (search) { // Wurde gesucht?
+    document.querySelector('.js-search-bar').value = search; // Begriff im Feld stehen lassen
+    const searchLower = search.toLowerCase(); // Suchbegriff klein
+
+    filteredProducts = filteredProducts.filter((product) => { // Nur Treffer behalten
+      let matchingKeyword = false; // Noch kein Keyword passt
+
+      product.keywords.forEach((keyword) => { // Alle Keywords prüfen
+        if (keyword.toLowerCase().includes(searchLower)) { // Keyword passt?
+          matchingKeyword = true; // Merken
+        }
+      });
+
+      return matchingKeyword || product.name.toLowerCase().includes(searchLower); // Keyword oder Name passt
+    });
   }
 
   let productsHTML = ''; // Hier sammeln wir HTML
@@ -80,6 +118,10 @@ function renderProductsGrid(){ // Produktseite bauen
       </div>
     `;
   });
+
+  if (filteredProducts.length === 0) { // Nichts gefunden?
+    productsHTML = '<div class="no-results">Keine Produkte gefunden.</div>'; // Hinweis statt Karten
+  }
 
   document.querySelector('.js-products-grid').innerHTML = productsHTML; // Alles auf Seite setzen
 

@@ -101,3 +101,20 @@ dayjs(productDetails.estimatedDeliveryTime).format('MMMM D'); // Lieferdatum als
 }
 
 loadPage(); //Seite starten
+
+document.querySelector('.js-search-button') // Lupen-Button
+  .addEventListener('click', () => { // Bei Klick
+    searchProducts(); // Suche starten
+  });
+
+document.querySelector('.js-search-bar') // Suchfeld
+  .addEventListener('keydown', (event) => { // Bei jedem Tastendruck
+    if (event.key === 'Enter') { // War es Enter?
+      searchProducts(); // Suche starten
+    }
+  });
+
+function searchProducts() { // Zur Suche wechseln
+  const search = document.querySelector('.js-search-bar').value; // Eingetippter Text
+  window.location.href = `amazon.html?search=${search}`; // Startseite mit Suchbegriff öffnen
+}

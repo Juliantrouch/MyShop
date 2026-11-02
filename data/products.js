@@ -18,6 +18,7 @@ class Product { // Bauplan für Produkte
   name; // Produktname
   rating; // Sterne und Anzahl
   priceCents; // Preis in Cent
+  keywords; // Suchbegriffe
 
   constructor(productDetails) { // Läuft bei "new Product()"
     this.id = productDetails.id; // Werte übernehmen
@@ -25,6 +26,7 @@ class Product { // Bauplan für Produkte
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.keywords = productDetails.keywords; // Suchbegriffe übernehmen
   }
 
   getStarsUrl() { // Bildpfad der Sterne

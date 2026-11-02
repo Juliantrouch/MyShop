@@ -166,3 +166,9 @@
   font-size: 14px;
   margin-bottom: 10px;
 }
+
+.no-results {
+  /* Hinweis, wenn die Suche nichts findet */
+  padding: 30px;
+  font-size: 18px;
+}
