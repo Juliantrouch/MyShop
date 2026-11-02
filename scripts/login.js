@@ -33,7 +33,14 @@ document.querySelector('.js-login-button') // Einloggen-Button
           .innerHTML = 'Name oder Passwort falsch.'; // Fehlermeldung
       }
   });
-
+  
+   document.querySelector('.js-logout-button') // Ausloggen-Button
+     .addEventListener('click', () => { // Bei Klick
+       localStorage.removeItem('loggedInUser'); // Niemand mehr eingeloggt
+       document.querySelector('.js-login-message')
+         .innerHTML = 'Du bist ausgeloggt.'; // Bestätigung
+      updateLoginLink(); // Header neu anzeigen
+  });
 
 function updateLoginLink(){ // Text oben rechts
   const loggedInUser = localStorage.getItem('loggedInUser'); // Name oder null
