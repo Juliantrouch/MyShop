@@ -19,6 +19,10 @@ document.querySelector('.js-search-bar') // Suchfeld
     if (event.key === 'Enter') { // War es Enter?
       searchProducts(); // Suche starten
     }
+  document.querySelector('.js-sort-select') // Sortier-Auswahl
+    .addEventListener('change', () => { // Wenn andere Option gewählt
+      renderProductsGrid(); // Seite neu bauen
+    })
   });
 
 function searchProducts() { // Zur Suche wechseln
