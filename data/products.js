@@ -1,5 +1,4 @@
 import {formatCurrency} from '../scripts/utils/money.js'; // Preis-Formatierung holen
-import { primeProductIds } from './prime.js'; // Liste der Prime-Produkte
 export function getProduct(productId) { // Produkt per ID finden
   let matchingProduct; // Gefundenes Produkt
 
@@ -18,6 +17,7 @@ class Product { // Bauplan für Produkte
   name; // Produktname
   rating; // Sterne und Anzahl
   priceCents; // Preis in Cent
+  prime; // true = Prime-Lieferung
   keywords; // Suchbegriffe
 
   constructor(productDetails) { // Läuft bei "new Product()"
@@ -26,6 +26,7 @@ class Product { // Bauplan für Produkte
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.prime = productDetails.prime; // Prime aus dem JSON
     this.keywords = productDetails.keywords; // Suchbegriffe übernehmen
   }
 
@@ -41,7 +42,7 @@ class Product { // Bauplan für Produkte
     return ''; // Normales Produkt: nichts
   }
   isPrime() { // Hat das Produkt Prime?
-    return primeProductIds.includes(this.id); // true, wenn ID in der Liste
+    return this.prime === true; // true, wenn im JSON prime: true
   }
 }
 
@@ -63,11 +64,11 @@ class Clothing extends Product { // Kleidung erbt von Product
   }
 }
 
-export let products = []; // Startet leer, wird vom Server gefüllt
+export let products = []; // Startet leer, wird aus backend/products.json gefüllt
 
 export function loadProductsFetch() { // Produkte mit fetch laden
   const promise = fetch( // Anfrage an Server, gibt Promise
-   'https://supersimplebackend.dev/products'
+   'backend/products.json' // Eigene JSON-Datei statt Server
   ).then((response) => { // Wenn Antwort da
     return response.json(); // JSON auslesen
   }).then((productsData) => { // Fertige Daten
@@ -110,7 +111,7 @@ xhr.addEventListener('error', (error) => { // Bei Fehler
   console.log('Unexpected error. Please try again later.'); // Fehlermeldung
 });
 
-  xhr.open('Get', 'https://supersimplebackend.dev/products');
+  xhr.open('GET', 'backend/products.json'); // Eigene JSON-Datei statt Server
   xhr.send(); // Anfrage abschicken
 }
 
