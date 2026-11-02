@@ -40,7 +40,13 @@ function renderProductsGrid(){ // Produktseite bauen
   } else if (primeFilter === 'kein-prime') { // Ohne Prime gewählt?
     filteredProducts = products.filter((product) => !product.isPrime()); // Nur ohne Prime behalten
   }
+const sortOrder = document.querySelector('.js-sort-select').value; // Gewählte Sortierung
 
+if (sortOrder === 'preis-auf') { // Günstigste zuerst?
+  filteredProducts = filteredProducts.slice().sort((a, b) => a.priceCents - b.priceCents); // Kopie aufsteigend sortieren
+  } else if (sortOrder === 'preis-ab') { // Teuerste zuerst?
+    filteredProducts = filteredProducts.slice().sort((a, b) => b.priceCents - a.priceCents); // Kopie absteigend sortieren
+  }
   const url = new URL(window.location.href); // Aktuelle Adresse
   const search = url.searchParams.get('search'); // Suchbegriff oder null
 
