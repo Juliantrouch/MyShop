@@ -12,7 +12,29 @@ document.querySelector('.js-login-close') // X-Button
     document.querySelector('.js-login-overlay').classList.remove('is-visible'); // Fenster verstecken
   });
 
-  
+document.querySelector('.js-login-button') // Einloggen-Button
+  .addEventListener('click', () => { // Bei Klick
+    const name = document.querySelector('.js-login-name').value; // Eingetippter Name
+    const password = document.querySelector('.js-login-password').value; // Eingetipptes Passwort
+
+    let matchingUser; // Gefundenes Konto
+
+    users.forEach((user) => { // Alle Konten durchgehen
+      if(user.name === name && user.password === password) { // Name und Passwort richtig?
+        matchingUser = user; // Merken
+      }
+    });
+      if(matchingUser) { // Konto gefunden
+        localStorage.setItem('loggedInUser', name); // Merken wer eingeloggt ist
+        document.querySelector('.js-login-overlay').classList.remove('is-visible'); // Fenster verstecken
+        updateLoginLink(); // Header neu anzeigen
+      } else { // Nichts gefunden
+        document.querySelector('.js-login-message')
+          .innerHTML = 'Name oder Passwort falsch.'; // Fehlermeldung
+      }
+  });
+
+
 function updateLoginLink(){ // Text oben rechts
   const loggedInUser = localStorage.getItem('loggedInUser'); // Name oder null
 
