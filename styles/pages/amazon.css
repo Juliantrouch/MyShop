@@ -172,3 +172,60 @@
   padding: 30px;
   font-size: 18px;
 }
+
+.login-overlay {
+  /* Dunkle Fläche über der ganzen Seite*/
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index:200;
+}
+
+.login-overlay .is-visible {
+  /* Sichtbar, Kasten in der Mitte */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  /* Weißer Kasten*/
+  position:relative;
+  width: 300px;
+  padding:25px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.login-close {
+  /* X oben rechts im Kasten */
+  position: absolute;
+  top: 10px;
+  right:10px;
+  border: none;
+  background-color:white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.login-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.login-input {
+  width: 100%;
+  box-sizing: border-box; /* Rand zählt zur Breite*/
+  padding: 8px;
+  margin-bottom: 15px;
+}
+
+.login-button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
