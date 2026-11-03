@@ -4,7 +4,12 @@ import {formatCurrency} from './utils/money.js'; //Preis-Formatierung holen
 import {cart, addToCart, updateDeliveryOption, updateCartQuantity} from '../data/cart.js'; // Warenkorb-Funktionen holen
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';//Datums-Bibliothek
 
-async function loadPage(){ // Seite aufbauen
+async function loadPage(){
+  if(!localStorage.getItem('loggedInUser')){ // Nicht eingeloggt?
+    window.location.href = 'amazon.html?login=orders.html'; // Login, danach zu den Bestellungen
+
+    return; // Bestellungen nicht zeigen
+  } // Seite aufbauen
   await loadProductsFetch(); // Erste Produkte laden
 
 let ordersHTML = ''; // Hier sammeln wir HTML
