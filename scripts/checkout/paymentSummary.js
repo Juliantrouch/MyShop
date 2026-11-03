@@ -72,6 +72,10 @@ export function renderPaymentSummary() { // Kostenübersicht bauen
 
   document.querySelector('.js-place-order') // Bestell-Button
     .addEventListener('click', async () => { // Bei Klick, async
+      if(!localStorage.getItem('loggedInUser')) { // Nicht eingeloggt?
+        window.location.href = 'amazon.html?login=checkout.html';
+      return; // Nicht bestellen
+    }
       try{ // Versuchen
         const response = await fetch('https://supersimplebackend.dev/orders', {
         method: 'POST', // POST = Daten senden

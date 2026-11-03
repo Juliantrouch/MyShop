@@ -3,8 +3,9 @@ import {users} from '../data/users.js'; // Konten holen
 updateLoginLink(); // Header beim Laden anzeigen
 
 const url = new URL(window.location.href); // Aktuelle Adresse
+const nextPage = url.searchParams.get('login'); // Seite nach dem Login oder null
 
-if (url.searchParams.get('login') === 'open') { // Vom Checkout geschickt?
+if (nextPage) { // Von einer gesperrten Seite geschickt?
   document.querySelector('.js-login-overlay').classList.add('is-visible'); // Fenster zeigen
 }
 
