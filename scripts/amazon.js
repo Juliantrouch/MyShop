@@ -158,10 +158,6 @@ function renderProductsGrid(){ // Produktseite bauen
   document.querySelectorAll('.js-add-to-cart') // Alle "Add to Cart"-Buttons
     .forEach((button) => { // Für jeden Button
       button.addEventListener('click', () => { // Bei Klick
-        if (!localStorage.getItem('loggedInUser')){ // Nicht eingeloggt
-          document.querySelector('.js-login-overlay').classList.add('is-visible'); // Login-Fenster zeigen
-          return; // Nicht in den Warenkorb
-        }
         
         const productId = button.dataset.productId; // ID aus data-product-id
         addToCart(productId); // In Warenkorb legen
