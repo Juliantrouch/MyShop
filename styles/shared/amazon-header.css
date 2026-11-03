@@ -112,6 +112,11 @@
   cursor: pointer;
 }
 
+.is-hidden {
+  /* Versteckt */
+  display: none;
+}
+
 .orders-link {
   color: white;
   align-self: center; /* Senkrecht in die Mitte */
