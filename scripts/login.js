@@ -9,9 +9,14 @@ if (nextPage) { // Von einer gesperrten Seite geschickt?
   document.querySelector('.js-login-overlay').classList.add('is-visible'); // Fenster zeigen
 }
 
-document.querySelector('.js-login-link') // Login oben rechts
+document.querySelector('.js-login-link') // Login/Logout oben rechts
   .addEventListener('click', () => { // Bei Klick
-    document.querySelector('.js-login-overlay').classList.add('is-visible'); // Fenster zeigen
+    if (localStorage.getItem('loggedInUser')) { // Eingeloggt?
+      localStorage.removeItem('loggedInUser'); // Ausloggen
+      updateLoginLink(); // Header neu anzeigen
+    } else { // Nicht eingeloggt
+      document.querySelector('.js-login-overlay').classList.add('is-visible'); // Fenster zeigen
+    }
   });
 
 document.querySelector('.js-login-close') // X-Button
@@ -49,14 +54,18 @@ document.querySelector('.js-login-button') // Einloggen-Button
       updateLoginLink(); // Header neu anzeigen
   });
 
-function updateLoginLink(){ // Text oben rechts
+function updateLoginLink(){ // Header oben rechts
   const loggedInUser = localStorage.getItem('loggedInUser'); // Name oder null
 
   if (loggedInUser) { // Jemand eingeloggt?
     document.querySelector('.js-login-link')
-      .innerHTML = `Hallo, ${loggedInUser}`; // Namen zeigen
-    } else {
-      document.querySelector('.js-login-link')
-        .innerHTML = 'Login'; // Login zeigen
-    }
+      .innerHTML = 'Logout'; // Logout zeigen
+    document.querySelector('.js-orders-link')
+      .classList.remove('is-hidden'); // Bestellung zeigen
+  } else {
+    document.querySelector('.js-login-link')
+      .innerHTML = 'Login'; // Login zeigen
+    document.querySelector('.js-orders-link')
+      .classList.add('is-hidden'); // Bestellung verstecken
+  }
 }
