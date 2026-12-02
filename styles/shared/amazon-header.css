@@ -1,5 +1,5 @@
 .amazon-header {
-  background-color: rgb(19, 25, 33);
+  background-color: rgb(52, 152, 219); /* Hellblau */
   color: white;
   padding-left: 15px;
   padding-right: 15px;
@@ -81,7 +81,7 @@
 }
 
 .search-button {
-  background-color: rgb(254, 189, 105);
+  background-color: rgb(255, 214, 102); /* Gelb wie Logo */
   border: none;
   width: 45px;
   height: 40px;
@@ -152,7 +152,7 @@
 }
 
 .cart-quantity {
-  color: rgb(240, 136, 4);
+  color: rgb(255, 214, 102); /* Gelb wie Logo */
   font-size: 16px;
   font-weight: 700;
 

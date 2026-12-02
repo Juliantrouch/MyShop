@@ -1,10 +1,10 @@
-# Online-Shop – Kursprojekt mit eigenen Erweiterungen
+# MyShop – Online-Shop, Kursprojekt mit eigenen Erweiterungen
 
 Ein Online-Shop im Stil von Amazon, gebaut mit **HTML, CSS und JavaScript** (ohne Framework).
 
 Die Grundlage stammt aus dem Kurs **"JavaScript Tutorial Full Course – Beginner to Pro" von SuperSimpleDev** (YouTube). Nach dem Kurs habe ich die Übungen vom Kursende umgesetzt und eigene Funktionen ergänzt. Unten steht genau, was woher kommt.
 
-🔗 **Live-Demo:** `https://DEIN-GITHUB-NAME.github.io/DEIN-REPO-NAME/amazon.html`
+🔗 **Live-Demo:** https://juliantrouch.github.io/MyShop/
 
 🔑 **Test-Zugang:** Name `Kunde`, Passwort `1234`
 
